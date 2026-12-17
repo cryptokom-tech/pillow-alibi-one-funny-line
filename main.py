@@ -13,6 +13,14 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
+    # Read back and verify the written file passes the gate: 1-160 chars,
+    # single line, not only whitespace.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    text = written.rstrip("\n")
+    if not (1 <= len(text) <= 160) or "\n" in text or text.strip() == "":
+        print("written entry.txt fails the gate", file=sys.stderr)
+        return 1
     return 0
 
 if __name__ == "__main__":
